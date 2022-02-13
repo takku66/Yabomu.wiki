@@ -26,15 +26,47 @@
 - （まだありそう）
 
 ## DIの例
+- 下記のコードでは、`SampleService`クラス内に持っているrepositoryのインスタンスを注入している。  
+(下記の例はコンストラクタインジェクション)
+```SampleService.java
+final private ITodoListRepository todoListRepository;
+
+@Autowired
+public TodoListController(ITodoListRepository todoListRepository) {
+	this.todoListRepository = todoListRepository;
+}
+```
+- 下記のサイトが参考になった。  
+https://qiita.com/okazuki/items/a0f2fb0a63ca88340ff6  
+https://pppurple.hatenablog.com/entry/2016/12/29/233141  
 
 ## DIの具体的な内部動作
-
+- DIコンテナは、ServiceLocatorパターンなどを用いて実装される。
+- 動きとしてはそこまで複雑な動きはしていない印象を受けた。
+  - アプリケーションの起動時に、DIコンテナの管理対象となるBeanを探しに行く。
+  - 管理対象となるBeanが見つかったら、DIコンテナにそのBeanを登録しておく。
+  - Beanを使う時は、このDIコンテナに登録されているBeanを元にインスタンス化したり取得したりする。  
+(ここは各Beanに設定されているスコープによって違う。)
+- 下記のサイトが参考になった。  
+https://qiita.com/kazuki43zoo/items/7a0e96573e930ac934ed
 
 # AOP関連
 ## なぜAOPが生まれたか
+- 業務とは関係のない横断的な処理を共通化するための仕組み。代表的な処理としては、ログ出力処理や例外処理など。
 
 ## AOPのメリットとデメリット
+#### メリット
+- システムの運用に必要な処理が共通化されるため、保守性があがる。
+#### デメリット
+- （今のところ思いつかない。。。）
 
 ## AOPの例
-
-## 例の中から、具体的な内部動作
+- 下記のサイトが参考になった。
+https://qiita.com/kazuki43zoo/items/757b557c05f548c6c5db
+http://www.code-magagine.com/?p=2491
+## 具体的な内部動作
+- イメージとしては、AOPで実装したい処理を、既存の処理フローに挟み込む。処理を注入するイメージ。
+- **AOPを使わない**場合だと、例えば、基底となるクラスに１つのexecuteメソッドを作り、その中で各オブジェクトのメソッドを呼び出し、その前後でログ出力を行う処理方法がある。  
+この方法では、各オブジェクト内でさらに複雑な処理をしたために詳細なログ出力がほしい、といった場合に、各オブジェクトにログ出力処理を意識させるか、基底クラスをいじる必要がある。  
+**AOPを使う**場合は、各オブジェクト内にログ出力を意識させる必要もなければ、基底となるクラスをいじる必要もない。  
+AOPを使えば、この Aパッケージ 内の Bクラス の Cメソッド の 処理前 にこのログ出力を挟み込む などといったことができる。
