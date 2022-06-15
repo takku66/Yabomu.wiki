@@ -1,5 +1,5 @@
 ## 一覧
-- [[開発備忘録]]
+- [[目標]]
 - [[【Eclipse ＋ VS Code】Sprint Boot ＋ TypeScript ＋ webpackでのデバッグ]]
 - [[Eclipse: Spring Bootの環境構築で知ったこと・やりたいこと・課題]]
 - [[Spring：WebSocketでサーバーへパラメータを渡す時に詰まったこと]]
