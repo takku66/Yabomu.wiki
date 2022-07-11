@@ -1,11 +1,12 @@
 以降は、実際のDockerのチュートリアルをやってみて、メモ帳に書き写していた内容。
 本当にメモ程度の備忘録目的。
 
-### プリケーションを動かすために
+# アプリケーションを動かすために
 ・まずはソースを落としてくる必要がある。
  app.zipがそれ
 
-### 次に、ローカルのdockerコンテナ上で動かすために、コンテナーイメージを構築する
+# ローカルのdockerコンテナ上で動かす
+そのためには、まずコンテナーイメージを構築する
 作業には、まず以下のファイルが必要になる。
 ・Dockerfile
 上記ファイルは、package.jsonと同フォルダに配置しておく。
@@ -33,7 +34,7 @@ CMD ["node", "src/index.js"]
 `docker build -t test-started` としてもいける。
 ただ、dockerのダッシュボード上、２つに分かれるので注意
 
-### コンテナの開始
+## コンテナの開始
 以下のコマンドを使用して、コンテナを起動する。
 `docker run -dp 3000:3000 getting-started`
 
@@ -43,13 +44,13 @@ CMD ["node", "src/index.js"]
 ブラウザで `http://localhost:3000/`と入力してあげれば、画面が表示され、コンテナが正常に動いていることを確認できる。
 
 
-### コンテナの削除
+## コンテナの削除
 方法は２つある。１つは、コマンドラインベースで削除する方法。
 もう１つは、GUIであるDockerダッシュボードを使用した削除方法。
 ①コマンドラインベースで削除する場合は、以下の３ステップ
-  ・docker ps
-  ・docker stop <the-container-id>
-  ・docker rm <the-container-id>
+- `docker ps`
+- `docker stop <the-container-id>`
+- `docker rm <the-container-id>`
 ※コンテナの停止と削除をまとめたい場合は、以下のコマンドでもおｋ
 `docker rm -f <the-container-id>`
 
